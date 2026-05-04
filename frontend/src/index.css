@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #ffffff;
+    color: #0a0a0a;
+  }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: #f1f1f1; }
+  ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+}
+
+@layer components {
+  /* ── Gradient text ── */
+  .gradient-text {
+    background: linear-gradient(135deg, #ff6b35 0%, #e91e8c 55%, #9b59b6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Gradient button ── */
+  .btn-gradient {
+    background: linear-gradient(135deg, #ff6b35 0%, #e91e8c 55%, #9b59b6 100%);
+    background-size: 200% 200%;
+    transition: background-position 0.4s ease, transform 0.2s ease, opacity 0.2s;
+  }
+  .btn-gradient:hover {
+    background-position: right center;
+    transform: translateY(-1px);
+  }
+
+  /* ── Phone frame shadow ── */
+  .phone-shadow {
+    box-shadow:
+      0 40px 80px rgba(0,0,0,0.25),
+      0 0 0 1px rgba(255,255,255,0.06),
+      inset 0 0 0 1px rgba(255,255,255,0.04);
+  }
+
+  /* ── Card ── */
+  .card {
+    @apply bg-white rounded-2xl border border-gray-100 shadow-sm;
+  }
+
+  /* ── Pill badge ── */
+  .pill {
+    @apply inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-gray-200 text-gray-500 bg-white;
+  }
+
+  /* ── Input ── */
+  .input {
+    @apply w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-gray-900 placeholder-gray-400 outline-none transition-all text-sm;
+    @apply focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100;
+  }
+
+  /* ── Section reveal animation ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s cubic-bezier(0.25,0.46,0.45,0.94),
+                transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Live background animated gradient ── */
+  .live-bg {
+    background-size: 300% 300% !important;
+    animation: gradientShift 8s ease infinite;
+  }
+
+  /* ── Icon pattern layer ── */
+  .icon-pattern {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    animation: iconDrift 30s linear infinite;
+  }
+  .icon-pattern.no-anim {
+    animation: none;
+  }
+
+  /* ── Scrollbar hide ── */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+}
